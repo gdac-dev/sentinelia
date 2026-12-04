@@ -10,6 +10,9 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
+  // next-pwa injects a webpack config; Next 16 dev uses Turbopack by default and
+  // refuses to start without an explicit turbopack config. PWA is disabled in dev.
+  turbopack: {},
   async rewrites() {
     return [
       {
