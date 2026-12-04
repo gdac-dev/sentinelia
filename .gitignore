@@ -14,3 +14,8 @@ uploads/
 !uploads/.gitkeep
 test_samples/fake/
 test_samples/real/
+
+# Service worker généré par next-pwa au build
+sentinelia-web/public/sw.js
+sentinelia-web/public/workbox-*.js
+sentinelia-web/public/swe-worker-*.js
