@@ -36,8 +36,8 @@ FAKE_DIR = BASE_DIR / "test_samples" / "fake"
 # Images réelles (Unsplash — photos naturelles, libres de droit)
 REAL_URLS = {
     "real_portrait_01.jpg": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=512&q=80",
-    "real_portrait_02.jpg": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=512&q=80",
-    "real_landscape_03.jpg": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=512&q=80",
+    # real_portrait_02 et real_landscape_03 retirés : vérifiés comme NON réels,
+    # reclassés dans test_samples/fake/ (fake_portrait_02.jpg, fake_landscape_03.jpg).
     "real_street_04.jpg": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=512&q=80",
     "real_nature_05.jpg": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=512&q=80",
 }

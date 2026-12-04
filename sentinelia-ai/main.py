@@ -2,10 +2,10 @@
 # SentinelIA — Service d'analyse IA (FastAPI)
 #
 # Système d'ensemble multi-modèles :
-#   • Image : 3 modèles experts (prithiv généraliste,
-#     Organika diffusion, dima806 visage)
+#   • Image : Sightengine genai (API, 70 %) + dima806 visage (30 %,
+#     si un visage est détecté par OpenCV Haar Cascade)
 #   • Voix  : 2 modèles experts (garystafford, MelodyMachine)
-#   • Vidéo : mêmes 3 modèles image appliqués par frame
+#   • Vidéo : modèles image appliqués sur 10 frames
 # ============================================================
 
 import io
@@ -39,8 +39,8 @@ image_clf_dima806: Any = None     # dima806/deepfake_vs_real_image_detection (sp
 voice_clf_gary: Any = None        # garystafford/wav2vec2-deepfake-voice-detector
 voice_clf_melody: Any = None      # MelodyMachine/Deepfake-audio-detection-V2
 
-# Face detection (mediapipe)
-mp_face_detection: Any = None
+# Face detection (OpenCV Haar Cascade, chargé au démarrage)
+cv2_face_cascade: Any = None
 
 
 def charger_modele_avec_retry(nom: str, task: str, model: str, max_retries: int = 3):
@@ -599,7 +599,12 @@ def analyser_voix_ensemble(chemin_audio: str) -> dict:
     scores_list = list(scores.values())
 
     if len(scores_list) == 0:
-        raise HTTPException(status_code=503, detail="Aucun modèle vocal n'est disponible")
+        # La route vérifie déjà que les modèles sont chargés : si aucun score n'a été
+        # produit, c'est que l'audio lui-même est illisible (vide, corrompu, format non supporté).
+        raise HTTPException(
+            status_code=422,
+            detail="Fichier audio vide, corrompu ou dans un format non supporté",
+        )
 
     score_final = round(float(np.mean(scores_list)), 2)
 
@@ -856,6 +861,6 @@ async def health():
             "image_dima806": image_clf_dima806 is not None,
             "voice_garystafford": voice_clf_gary is not None,
             "voice_melodymachine": voice_clf_melody is not None,
-            "face_detection": mp_face_detection is not None,
+            "face_detection": cv2_face_cascade is not None,
         },
     }
